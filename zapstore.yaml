@@ -1,0 +1,43 @@
+# Zapstore publishing config. Published with `zsp publish zapstore.yaml`.
+#
+# `repository:` points at a PUBLIC stub repo that contains only this file and
+# the icon -- not at the source. relay.zapstore.dev whitelists a publisher by
+# fetching zapstore.yaml from a public repo and matching `pubkey:` below, which
+# a private repo cannot satisfy. The source (OPRTN2) stays private, and the APK
+# is uploaded from the local signed build rather than fetched from a release
+# page.
+
+repository: https://github.com/micheldegeofroy/oprtn-zapstore
+
+name: OPRTN
+summary: Bitcoin-only, self-custodial wallet for Android
+
+description: |
+  OPRTN is a Bitcoin-only, self-custodial Android wallet.
+
+  Your keys are generated and stored on your device. There is no account,
+  no signup, no custodian, and no telemetry.
+
+  Write a message onto Bitcoin. Any transfer can carry a short message,
+  written into an OP_RETURN output. Once the transaction is mined that
+  message is part of the blockchain — it cannot be edited and it cannot be
+  deleted. OPRTN also reads messages back off any transaction that carries
+  one, including transactions sent by other people.
+
+  Wallets: legacy, SegWit and Taproot, plus multisig and watch-only.
+  Connect to your own Electrum server or Bitcoin node.
+  Coin control and fee bumping.
+  Encrypted storage with plausible deniability.
+
+  On-chain only. There is no Lightning in this wallet.
+
+tags:
+  - bitcoin
+  - wallet
+  - self-custody
+  - privacy
+  - op_return
+
+icon: ./ic_launcher-master.png
+release_source: ./android/app/build/outputs/apk/release/oprtn-release-signed.apk
+pubkey: npub1nnzc0xwek8zjv2mf7nk0h6dsr37g054m62rmlr9xus6yf52x0krsn8rctu
